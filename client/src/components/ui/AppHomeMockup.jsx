@@ -200,7 +200,7 @@ export function AppHomeMockup({ activities = [], onOpenJoin }) {
 
           {activeTab === "grupos" && (
             <div className="app-list">
-              <div className="app-list-title">Grupos abertos perto de você</div>
+              <div className="app-list-title">Grupos abertos</div>
               {(activities.length ? activities : []).slice(0, 4).map((group) => {
                 const joined = joinedIds.includes(group.id);
                 return (
@@ -310,7 +310,7 @@ export function AppHomeMockup({ activities = [], onOpenJoin }) {
       </div>
 
       <p className="app-stage-hint">
-        Clique nas abas acima (<strong>Feed · Grupos · Eventos · Desafios</strong>) para explorar o app ao vivo
+        Clique nas abas acima (<strong>Feed · Grupos · Eventos · Desafios</strong>) acesse para explorar o app
       </p>
     </div>
   );
