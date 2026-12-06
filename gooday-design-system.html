@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gooday Design System — React + JS</title>
+  <style>
+    :root {
+      /* FUNDO */
+      --gd-bg: #000000;
+      --gd-bg-alt: #040406;
+      --gd-surface: #101011;
+      --gd-surface-elevated: #141417;
+
+      /* ROXO (MARCA & COMUNIDADE) */
+      --gd-violet-100: #EBD9FF;
+      --gd-violet-300: #B983F5;
+      --gd-violet-500: #A956F5;
+      --gd-violet-600: #6B2BC4;
+      --gd-violet-700: #551CA7;
+      --gd-violet-900: #3D0969;
+      --gd-violet-glow: #100518;
+
+      /* LARANJA (ENERGIA, MOVIMENTO & CONVERSÃO) */
+      --gd-orange-400: #FFAA61;
+      --gd-orange-500: #FA923C;
+      --gd-orange-700: #BF775C;
+
+      /* SEMÂNTICAS */
+      --gd-success: #22C55E;
+      --gd-danger: #EF4444;
+
+      /* TEXTO E LINHAS */
+      --gd-text: #FFFFFF;
+      --gd-text-soft: #A1A1AA;
+      --gd-text-muted: #666666;
+      --gd-border: #1F1F23;
+      --gd-border-strong: #2E2E36;
+
+      /* TIPOGRAFIA */
+      --gd-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --gd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* ESPAÇAMENTO (BASE 4PX) */
+      --gd-space-1: 4px;
+      --gd-space-2: 8px;
+      --gd-space-3: 16px;
+      --gd-space-4: 24px;
+      --gd-space-5: 32px;
+      --gd-space-6: 48px;
+      --gd-space-7: 64px;
+      --gd-space-8: 96px;
+
+      /* RAIOS */
+      --gd-radius-none: 0px;
+      --gd-radius-sm: 2px;
+      --gd-radius-full: 999px;
+
+      /* EFEITOS */
+      --gd-gradient-hero:
+        radial-gradient(circle at 75% 58%, #361A6E, transparent 54%),
+        radial-gradient(circle at 22% 20%, rgba(250, 146, 60, 0.14), transparent 42%),
+        linear-gradient(120deg, #261D46, #040406 65%, #000000);
+      --gd-gradient-button: linear-gradient(180deg, #551CA7, #3D0969);
+      --gd-gradient-button-energy: linear-gradient(180deg, #FA923C, #D96B1F);
+      --gd-gradient-progress: linear-gradient(90deg, #A956F5, #FA923C);
+      --gd-gradient-mark: linear-gradient(180deg, #EBD9FF, #A956F5);
+      --gd-shadow-glow: 0 0 24px 6px rgba(169, 86, 245, 0.55);
+      --gd-shadow-glow-orange: 0 0 40px rgba(250, 146, 60, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--gd-bg);
+      color: var(--gd-text);
+      font-family: var(--gd-font-sans);
+      line-height: 1.5;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gd-border);
+      padding: 16px 24px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      background: var(--gd-gradient-mark);
+      border-radius: 2px;
+      display: inline-block;
+      box-shadow: 0 0 14px rgba(169, 86, 245, 0.6);
+    }
+    .brand small {
+      color: var(--gd-orange-500);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(250, 146, 60, 0.35);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    nav a {
+      color: var(--gd-text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-right: 18px;
+      display: inline-block;
+      transition: color 0.15s ease;
+    }
+    nav a:hover { color: #fff; }
+
+    /* SECTIONS */
+    header, section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 80px 24px;
+      border-bottom: 1px solid var(--gd-border);
+    }
+    header {
+      min-height: 460px;
+      background: var(--gd-gradient-hero);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      font-size: clamp(46px, 8.5vw, 92px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 16px 0 20px;
+    }
+    h1 span { display: block; color: #ffffff66; }
+    h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 8px 0 32px;
+    }
+    h3 {
+      margin: 40px 0 14px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .eyebrow {
+      color: var(--gd-violet-300);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .lead {
+      max-width: 660px;
+      color: var(--gd-text-soft);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gd-border-strong);
+      color: var(--gd-text-soft);
+      background: rgba(16, 16, 17, 0.7);
+    }
+    .pill.violet { border-color: rgba(169, 86, 245, 0.45); color: var(--gd-violet-300); }
+    .pill.orange { border-color: rgba(250, 146, 60, 0.45); color: var(--gd-orange-500); }
+    .pill.green { border-color: rgba(34, 197, 94, 0.45); color: var(--gd-success); }
+
+    /* GRIDS & SWATCHES */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+    .sw {
+      text-align: left;
+      border: 1px solid var(--gd-border);
+      padding: 8px;
+      background: var(--gd-bg-alt);
+      transition: border-color 0.15s ease;
+    }
+    .sw:hover { border-color: var(--gd-violet-500); }
+    .sw i {
+      display: block;
+      height: 72px;
+      border: 1px solid #ffffff14;
+      margin-bottom: 8px;
+    }
+    .sw b, .sw span { display: block; font-size: 12px; }
+    .sw span, small { color: var(--gd-text-soft); }
+
+    /* ROWS & BOXES */
+    .row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--gd-border);
+      overflow-wrap: anywhere;
+    }
+    .box {
+      height: 120px;
+      border: 1px solid var(--gd-border);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+    }
+    .beam {
+      background: linear-gradient(90deg, transparent 30%, #a956f566 47%, #f0c8ff 50%, #fa923c66 53%, transparent 70%);
+    }
+
+    /* CODE BLOCKS */
+    .code {
+      position: relative;
+      margin-top: 24px;
+      background: var(--gd-surface);
+      border: 1px solid var(--gd-border);
+    }
+    .code-label {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gd-text-muted);
+    }
+    pre {
+      padding: 48px 16px 16px;
+      overflow: auto;
+      max-height: 360px;
+      font-family: var(--gd-font-mono);
+      font-size: 12px;
+      color: var(--gd-text-soft);
+      line-height: 1.55;
+    }
+    .copy { position: absolute; right: 8px; top: 8px; }
+
+    /* BUTTONS */
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      background: var(--gd-gradient-button);
+      border: 1px solid var(--gd-violet-600);
+      border-radius: var(--gd-radius-sm);
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: filter 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { filter: brightness(1.22); box-shadow: var(--gd-shadow-glow); }
+    .btn.energy {
+      background: var(--gd-gradient-button-energy);
+      border-color: var(--gd-orange-400);
+      color: #000;
+    }
+    .btn.energy:hover { filter: brightness(1.08); box-shadow: var(--gd-shadow-glow-orange); }
+    .btn.ghost {
+      background: transparent;
+      border-color: var(--gd-border-strong);
+      color: var(--gd-text-soft);
+    }
+    .btn.ghost:hover { border-color: #fff; color: #fff; box-shadow: none; }
+    .btn.lg { padding: 16px 26px; font-size: 13px; }
+    .btn.sm { padding: 7px 14px; font-size: 11px; }
+    .menu { border: 1px solid var(--gd-border); width: 36px; height: 36px; font-size: 16px; }
+    .menu:hover { border-color: var(--gd-violet-500); }
+
+    /* SECTION HEADER */
+    .head { text-align: center; padding: 16px 0; }
+    .kicker {
+      color: var(--gd-orange-500);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .kicker::before, .kicker::after {
+      content: "";
+      display: inline-block;
+      width: 48px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.4;
+      vertical-align: middle;
+      margin: 0 12px;
+    }
+
+    /* CARDS (REFERÊNCIA EXATA) */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .card {
+      min-height: 300px;
+      border: 1px solid var(--gd-border);
+      padding: 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(150deg, #141417, #000 72%);
+      transition: border-color 0.2s ease;
+    }
+    .card small { position: absolute; top: 16px; left: 16px; font-weight: 700; letter-spacing: 0.1em; }
+    .card em {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font: 600 28px var(--gd-font-sans);
+      color: #ffffff38;
+    }
+    .card h4 { font-size: 26px; line-height: 1.18; font-weight: 600; transition: color 0.2s ease; }
+    .card p { font-size: 14px; color: var(--gd-text-soft); margin-top: 14px; }
+    .card.on:hover, .card.on:focus { border-color: var(--gd-orange-500); outline: none; }
+    .card.on:hover h4, .card.on:focus h4 { color: var(--gd-orange-500); }
+
+    /* VALUE STACK */
+    .stack-card {
+      border: 1px solid var(--gd-violet-600);
+      background: linear-gradient(160deg, #140b24 0%, #050507 65%, #000 100%);
+      padding: 32px;
+      position: relative;
+    }
+    .stack-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gd-border);
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .stack-item strong { font-size: 16px; }
+    .stack-item p { font-size: 13px; color: var(--gd-text-soft); margin-top: 4px; max-width: 640px; }
+    .stack-price { color: var(--gd-text-muted); text-decoration: line-through; font-size: 13px; font-weight: 700; }
+    .stack-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 24px;
+    }
+    .free-tag {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--gd-orange-500);
+      text-shadow: var(--gd-shadow-glow-orange);
+    }
+
+    /* SUCCESS CARD */
+    .success-box {
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: linear-gradient(150deg, rgba(34, 197, 94, 0.08), #08080a 65%);
+      padding: 28px;
+    }
+    .check-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: var(--gd-success);
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .success-list { list-style: none; margin: 16px 0 20px; display: grid; gap: 10px; font-size: 14px; color: var(--gd-text-soft); }
+    .success-list li strong { color: #fff; }
+
+    /* TABS & DL */
+    .tabs { border-bottom: 1px solid var(--gd-border); display: flex; gap: 28px; flex-wrap: wrap; }
+    .tabs button, dt { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--gd-text-muted); }
+    .tabs button { padding: 0 0 14px; border-bottom: 2px solid transparent; }
+    .tabs .sel { color: #fff; border-color: #fff; }
+    dl div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gd-border);
+    }
+    dd { font-size: 13px; color: var(--gd-text); }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      gap: 56px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gd-text-muted);
+      text-align: center;
+    }
+    .stats b { display: block; font-size: 60px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; }
+    .stats i { font-style: normal; font-size: 28px; }
+    .stats .sel { color: var(--gd-orange-500); text-shadow: var(--gd-shadow-glow-orange); }
+    .bar {
+      height: 2px;
+      margin-top: 40px;
+      background: var(--gd-gradient-progress) left / 66% 100% no-repeat, var(--gd-border);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      border-top: 1px solid var(--gd-border);
+      border-left: 1px solid var(--gd-border);
+    }
+    .step {
+      padding: 24px;
+      border-right: 1px solid var(--gd-border);
+      border-bottom: 1px solid var(--gd-border);
+      background: var(--gd-bg-alt);
+    }
+    .step .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gd-orange-500);
+      text-transform: uppercase;
+    }
+    .step h4 { font-size: 19px; margin: 10px 0 8px; }
+    .step p { font-size: 13px; color: var(--gd-text-soft); }
+
+    /* TESTIMONIALS */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .quote {
+      border: 1px solid var(--gd-border);
+      padding: 24px;
+      background: var(--gd-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .quote blockquote { font-size: 14px; color: var(--gd-text-soft); line-height: 1.6; }
+    .quote strong { color: #fff; font-size: 15px; display: block; margin-bottom: 8px; }
+    .quote-meta {
+      padding-top: 12px;
+      border-top: 1px solid var(--gd-border);
+      font-size: 12px;
+      color: var(--gd-violet-300);
+      font-weight: 600;
+    }
+
+    /* TILES DE MODALIDADES */
+    .tile {
+      aspect-ratio: 1;
+      border: 1px solid var(--gd-border);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gd-text-muted);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .tile span { font-size: 28px; }
+    .tile:hover { color: #fff; border-color: var(--gd-violet-500); background: var(--gd-violet-glow); }
+
+    /* AVATAR STACK + FORM */
+    .optin {
+      border: 1px solid var(--gd-border);
+      padding: 32px;
+      background: linear-gradient(135deg, #100518, #000 70%);
+      display: grid;
+      gap: 20px;
+    }
+    .avatars { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .avatar-row { display: flex; }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid #000;
+      margin-left: -10px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--gd-gradient-button);
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar.o { background: var(--gd-gradient-button-energy); color: #000; }
+    .form-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .form-inline { grid-template-columns: 1fr; }
+    }
+    .input {
+      background: var(--gd-surface);
+      border: 1px solid var(--gd-border-strong);
+      border-radius: 2px;
+      padding: 13px 14px;
+      color: #fff;
+      font-size: 14px;
+    }
+    .input:focus { outline: none; border-color: var(--gd-violet-500); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Gooday DS</span>
+      <small>React + JS</small>
+    </div>
+    <div>
+      <a href="#s1">CORES</a>
+      <a href="#s2">TIPO</a>
+      <a href="#s3">ESPAÇO</a>
+      <a href="#s4">BORDAS</a>
+      <a href="#s5">EFEITOS</a>
+      <a href="#s6">COMPONENTES</a>
+      <a href="#s7">TOKENS</a>
+      <a href="#s8">REACT + JS</a>
+    </div>
+  </nav>
+
+  <header>
+    <p class="eyebrow">DESIGN SYSTEM OFICIAL · BASEADO EM DESIGN-SYSTEM.HTML</p>
+    <h1>Gooday<span>Design System</span></h1>
+    <p class="lead">
+      Tema escuro de alto contraste, roxo luminoso de comunidade, laranja energético de movimento e grade estrutural de linhas finas — projetado para a landing page de 8 blocos em <strong>React</strong> com backend em <strong>JavaScript</strong>.
+    </p>
+    <div class="meta-pills">
+      <span class="pill violet">Frontend: React + Vite</span>
+      <span class="pill orange">Backend: Node.js (JS)</span>
+      <span class="pill green">Oferta: 100% Gratuito</span>
+      <span class="pill">Arquitetura: 8 Blocos Direct-Response</span>
+    </div>
+  </header>
+
+  <!-- 01 CORES -->
+  <section id="s1">
+    <p class="eyebrow">01</p>
+    <h2>Cores</h2>
+    <p><small>Clique em qualquer cor para copiar o código hex. Mantém 100% do DNA visual da referência com adição das cores semânticas de sucesso/feedback.</small></p>
+
+    <h3>Fundo e Superfícies</h3>
+    <div class="grid">
+      <button class="sw" data-c="#000000"><i style="background:#000000"></i><b>bg</b><span>#000000<br>Base das seções</span></button>
+      <button class="sw" data-c="#040406"><i style="background:#040406"></i><b>bg-alt</b><span>#040406<br>Contraste sutil</span></button>
+      <button class="sw" data-c="#101011"><i style="background:#101011"></i><b>surface</b><span>#101011<br>Cards e inputs</span></button>
+      <button class="sw" data-c="#141417"><i style="background:#141417"></i><b>surface-elevated</b><span>#141417<br>Topo dos cards</span></button>
+    </div>
+
+    <h3>Roxo (Marca &amp; Comunidade)</h3>
+    <div class="grid">
+      <button class="sw" data-c="#B983F5"><i style="background:#B983F5"></i><b>violet-300</b><span>#B983F5<br>Eyebrows e tags</span></button>
+      <button class="sw" data-c="#A956F5"><i style="background:#A956F5"></i><b>violet-500</b><span>#A956F5<br>Glow, borda ativa</span></button>
+      <button class="sw" data-c="#551CA7"><i style="background:#551CA7"></i><b>violet-700</b><span>#551CA7<br>Botão: topo</span></button>
+      <button class="sw" data-c="#3D0969"><i style="background:#3D0969"></i><b>violet-900</b><span>#3D0969<br>Botão: base</span></button>
+      <button class="sw" data-c="#100518"><i style="background:#100518"></i><b>violet-glow</b><span>#100518<br>Halo de fundo</span></button>
+    </div>
+
+    <h3>Laranja (Energia, Movimento &amp; Conversão)</h3>
+    <div class="grid">
+      <button class="sw" data-c="#FA923C"><i style="background:#FA923C"></i><b>orange-500</b><span>#FA923C<br>CTAs, hover, métricas</span></button>
+      <button class="sw" data-c="#FFAA61"><i style="background:#FFAA61"></i><b>orange-400</b><span>#FFAA61<br>Borda botão energia</span></button>
+      <button class="sw" data-c="#BF775C"><i style="background:#BF775C"></i><b>orange-700</b><span>#BF775C<br>Apoio ativo</span></button>
+    </div>
+
+    <h3>Semânticas, Texto e Linhas</h3>
+    <div class="grid">
+      <button class="sw" data-c="#22C55E"><i style="background:#22C55E"></i><b>success</b><span>#22C55E<br>Bloco Success / check</span></button>
+      <button class="sw" data-c="#FFFFFF"><i style="background:#FFFFFF"></i><b>text</b><span>#FFFFFF<br>Títulos e destaques</span></button>
+      <button class="sw" data-c="#A1A1AA"><i style="background:#A1A1AA"></i><b>text-soft</b><span>#A1A1AA<br>Parágrafos</span></button>
+      <button class="sw" data-c="#666666"><i style="background:#666666"></i><b>text-muted</b><span>#666666<br>Inativo / legendas</span></button>
+      <button class="sw" data-c="#1F1F23"><i style="background:#1F1F23"></i><b>border</b><span>#1F1F23<br>Grade hairline 1px</span></button>
+    </div>
+  </section>
+
+  <!-- 02 TIPOGRAFIA -->
+  <section id="s2">
+    <p class="eyebrow">02</p>
+    <h2>Tipografia</h2>
+    <div class="row">
+      <small>Display · clamp(40px, 7.5vw, 84px) · 700 · tracking -0.03em</small>
+      <div style="font-size:clamp(40px,7vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02">Rotina Ativa em 7 Dias</div>
+    </div>
+    <div class="row">
+      <small>H2 · clamp(28px, 4.5vw, 48px) · 600 · tracking -0.025em</small>
+      <div style="font-size:clamp(28px,4.5vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.08">Você Não É Preguiçoso. Você Só Treina Sozinho.</div>
+    </div>
+    <div class="row">
+      <small>H3 / Card · 28px · 600 · tracking -0.02em</small>
+      <div style="font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Grupos Abertos e Eventos Presenciais</div>
+    </div>
+    <div class="row">
+      <small>Lead / Corpo · 17px–18px · 400 · color: text-soft</small>
+      <div style="font-size:17px;color:var(--gd-text-soft);line-height:1.6">Descubra grupos perto de você, participe de desafios coletivos e transforme exercícios em amizades reais.</div>
+    </div>
+    <div class="row">
+      <small>Eyebrow / Rótulo · 12px · 700 · tracking 0.18em</small>
+      <div class="eyebrow">GOODAY · 100% GRATUITO · COMUNIDADE ATIVA</div>
+    </div>
+  </section>
+
+  <!-- 03 ESPAÇAMENTO -->
+  <section id="s3">
+    <p class="eyebrow">03</p>
+    <h2>Espaçamento</h2>
+    <p><small>Escala modular base 4px herdada da referência para ritmo consistente entre os 8 blocos.</small></p>
+    <div class="row"><small>--gd-space-1 · 4px</small><div style="width:4px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-2 · 8px</small><div style="width:8px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-3 · 16px</small><div style="width:16px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-4 · 24px</small><div style="width:24px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-5 · 32px</small><div style="width:32px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-6 · 48px</small><div style="width:48px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-7 · 64px</small><div style="width:64px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+    <div class="row"><small>--gd-space-8 · 96px</small><div style="width:96px;height:12px;background:var(--gd-violet-500);margin-top:6px"></div></div>
+  </section>
+
+  <!-- 04 BORDAS E RAIOS -->
+  <section id="s4">
+    <p class="eyebrow">04</p>
+    <h2>Bordas e Raios</h2>
+    <div class="grid">
+      <div class="box" style="border-radius:0">0px · Cards, grids, seções</div>
+      <div class="box" style="border-radius:2px">2px · Botões e inputs</div>
+      <div class="box" style="border-radius:999px">999px · Badges, avatares, check</div>
+    </div>
+  </section>
+
+  <!-- 05 EFEITOS -->
+  <section id="s5">
+    <p class="eyebrow">05</p>
+    <h2>Efeitos e Atmosfera</h2>
+    <div class="grid">
+      <div class="box" style="background:var(--gd-gradient-button)">CTA Violeta</div>
+      <div class="box" style="background:var(--gd-gradient-button-energy);color:#000">CTA Energia Laranja</div>
+      <div class="box" style="background:var(--gd-gradient-progress);color:#000">Progresso Desafio</div>
+      <div class="box" style="box-shadow:var(--gd-shadow-glow)">Glow Roxo</div>
+      <div class="box" style="box-shadow:var(--gd-shadow-glow-orange)">Glow Laranja</div>
+      <div class="box" style="background:repeating-linear-gradient(45deg,#000 0 7px,#1f1f23 7px 8px)">Hachura Diagonal</div>
+      <div class="box beam">Beam Divisor</div>
+    </div>
+  </section>
+
+  <!-- 06 COMPONENTES -->
+  <section id="s6">
+    <p class="eyebrow">06</p>
+    <h2>Componentes Gooday (8 Blocos)</h2>
+
+    <h3>Botões e Micro-copy de Conversão (<code>&lt;Button /&gt;</code>)</h3>
+    <div class="btn-row">
+      <button class="btn lg">Quero Criar Minha Rotina Ativa em 7 Dias (É Grátis)</button>
+      <button class="btn energy lg">Sim, Quero Encontrar Minha Turma</button>
+      <button class="btn ghost">Ver Como Funciona</button>
+      <button class="menu" aria-label="Menu">☰</button>
+    </div>
+    <div class="code">
+      <span class="code-label">REACT JSX</span>
+      <button class="btn sm copy">COPIAR</button>
+      <pre>&lt;Button variant="primary" size="lg" onClick={onOpenSignup}&gt;
+  Quero Criar Minha Rotina Ativa em 7 Dias (É Grátis)
+&lt;/Button&gt;
+
+&lt;Button variant="energy" size="lg" onClick={onOpenSignup}&gt;
+  Sim, Quero Encontrar Minha Turma
+&lt;/Button&gt;</pre>
+    </div>
+
+    <h3>Cabeçalho de Seção (<code>&lt;SectionHeader /&gt;</code>)</h3>
+    <div class="head">
+      <div class="kicker">ECOSSISTEMA GOODAY</div>
+      <h2>Atividades que Viram Amizades</h2>
+    </div>
+
+    <h3>Cards de Valor / Pilares (passe o mouse — <code>&lt;FeatureCard /&gt;</code>)</h3>
+    <div class="cards">
+      <article class="card on" tabindex="0">
+        <small>01 —</small>
+        <em>24h</em>
+        <h4>Grupos<br>Abertos</h4>
+        <p>Encontre turmas no seu nível — do iniciante absoluto a quem já treina todo dia.</p>
+      </article>
+      <article class="card on" tabindex="0">
+        <small>02 —</small>
+        <em>IRL</em>
+        <h4>Eventos<br>Presenciais</h4>
+        <p>Corridas no parque, trilhas e encontrões saudáveis com confirmação em 1 toque.</p>
+      </article>
+      <article class="card on" tabindex="0">
+        <small>03 —</small>
+        <em>7d</em>
+        <h4>Desafios<br>Coletivos</h4>
+        <p>Metas de 7 a 30 dias em equipe para manter constância até nos dias de preguiça.</p>
+      </article>
+      <article class="card on" tabindex="0">
+        <small>04 —</small>
+        <em>LIVE</em>
+        <h4>Feed de<br>Atividades</h4>
+        <p>Compartilhe cada treino sem filtro e receba apoio de gente real da sua região.</p>
+      </article>
+    </div>
+
+    <h3>Bloco 2 · Confirmação Pós-Captura (<code>&lt;SuccessPanel /&gt;</code>)</h3>
+    <div class="success-box">
+      <div class="check-circle" aria-hidden="true">✓</div>
+      <div class="eyebrow" style="color:var(--gd-success)">ACESSO LIBERADO · 100% GRATUITO</div>
+      <h4 style="font-size:24px;margin-top:8px">Bem-vindo ao Gooday! Sua vaga na comunidade já está ativa.</h4>
+      <ul class="success-list">
+        <li>✅ <strong>Grupos abertos da sua região</strong> filtrados por modalidade e ritmo</li>
+        <li>✅ <strong>Calendário de eventos presenciais</strong> para os próximos 7 dias</li>
+        <li>✅ <strong>Desafio de 7 Dias</strong> desbloqueado para criar tração imediata</li>
+      </ul>
+      <button class="btn energy">Abrir Meu Mapa de Grupos Agora</button>
+    </div>
+
+    <h3>Bloco 4 · Value Stack com Ancoragem (<code>&lt;ValueStack /&gt;</code>)</h3>
+    <div class="stack-card">
+      <div class="eyebrow">OFERTA IRRESISTÍVEL</div>
+      <h4 style="font-size:28px;margin:8px 0 20px">Tudo o que você recebe dentro do Gooday</h4>
+      <div class="stack-item">
+        <div>
+          <strong>01 · Radar de Grupos e Atividades por Nível</strong>
+          <p>Turmas abertas perto de você sem vergonha de começar sozinho.</p>
+        </div>
+        <span class="stack-price">R$ 197/mês</span>
+      </div>
+      <div class="stack-item">
+        <div>
+          <strong>02 · Passaporte para Eventos Presenciais</strong>
+          <p>Encontrões saudáveis e treinos abertos toda semana.</p>
+        </div>
+        <span class="stack-price">R$ 147/mês</span>
+      </div>
+      <div class="stack-item">
+        <div>
+          <strong>03 · Desafios Coletivos de 7 a 30 Dias</strong>
+          <p>Disciplina gamificada com a turma te puxando junto.</p>
+        </div>
+        <span class="stack-price">R$ 97/mês</span>
+      </div>
+      <div class="stack-item">
+        <div>
+          <strong>04 · Feed Real de Atividades e Amizades</strong>
+          <p>Comunidade sem ego onde cada passo é celebrado.</p>
+        </div>
+        <span class="stack-price">R$ 79/mês</span>
+      </div>
+      <div class="stack-total">
+        <div>
+          <small style="display:block;text-decoration:line-through">Valor total estimado: R$ 520,00/mês</small>
+          <div class="free-tag">R$ 0,00 <span style="font-size:15px;color:#fff;font-weight:500">· 100% Gratuito</span></div>
+        </div>
+        <button class="btn lg">Sim, Quero Garantir Meu Acesso Gratuito</button>
+      </div>
+    </div>
+
+    <h3>Abas de Modalidades + Ficha de Evento (<code>&lt;ActivityTabs /&gt;</code>)</h3>
+    <div class="tabs" id="demo-tabs">
+      <button class="sel" data-tab="corrida">CORRIDA</button>
+      <button data-tab="bike">BIKE</button>
+      <button data-tab="trilha">TRILHA</button>
+      <button data-tab="funcional">FUNCIONAL</button>
+    </div>
+    <dl id="demo-dl">
+      <div><dt>ENCONTRO:</dt><dd>Corrida Leve 3km + Café Pós-Treino</dd></div>
+      <div><dt>NÍVEL:</dt><dd>Iniciante / Ritmo Conversa</dd></div>
+      <div><dt>CONFIRMADOS:</dt><dd>24 pessoas (14 indo pela 1ª vez)</dd></div>
+    </dl>
+
+    <h3>Métricas da Comunidade (<code>&lt;StatsBar /&gt;</code>)</h3>
+    <div class="stats">
+      <div><b>7<i>dias</i></b>PRIMEIRA<br>ROTINA ATIVA</div>
+      <div class="sel"><b>100<i>%</i></b>GRATUITO<br>PARA COMEÇAR</div>
+      <div><b>4<i>pilares</i></b>GRUPOS, EVENTOS,<br>DESAFIOS E FEED</div>
+    </div>
+    <div class="bar"></div>
+
+    <h3>Bloco 5 · Prova Social (<code>&lt;TestimonialGrid /&gt;</code>)</h3>
+    <div class="quotes">
+      <article class="quote">
+        <div>
+          <strong>“Em 7 dias no Gooday, fiz 4 treinos e 3 amigas novas.”</strong>
+          <blockquote>“Eu morria de vergonha de pisar numa academia sozinha. Entrei num grupo de caminhada iniciante no parque e pela primeira vez não desisti na quarta-feira.”</blockquote>
+        </div>
+        <div class="quote-meta">[Camila R., 26] · Antes: 1 ano parada → Depois: 4x/semana</div>
+      </article>
+      <article class="quote">
+        <div>
+          <strong>“Achei que fazer amigos depois dos 25 só existia em bar.”</strong>
+          <blockquote>“Participei de dois eventos presenciais no primeiro mês e hoje tenho uma galera fixa que treina comigo toda semana.”</blockquote>
+        </div>
+        <div class="quote-meta">[Lucas M., 29] · Antes: fins de semana isolado → Depois: turma fixa</div>
+      </article>
+    </div>
+
+    <h3>Bloco 6 · Linha do Tempo de Transformação (<code>&lt;TransformationTimeline /&gt;</code>)</h3>
+    <div class="timeline">
+      <div class="step">
+        <span class="tag">01 · QUICK WIN (2–7 DIAS)</span>
+        <h4>Quebra da Inércia</h4>
+        <p>Primeiro encontro acompanhado, vergonha quebrada e primeira semana ativa no feed.</p>
+      </div>
+      <div class="step">
+        <span class="tag">02 · COMPOUND (4–6 SEMANAS)</span>
+        <h4>Efeito Bola de Neve</h4>
+        <p>Desafios concluídos, mais energia e colegas de treino virando amigos reais.</p>
+      </div>
+      <div class="step">
+        <span class="tag">03 · ADVANTAGE (LONGO PRAZO)</span>
+        <h4>Blindagem Social</h4>
+        <p>Um grupo te puxando para cima mesmo nos dias sem motivação.</p>
+      </div>
+      <div class="step">
+        <span class="tag">04 · 10X (IDENTIDADE)</span>
+        <h4>Vida Saudável Real</h4>
+        <p>De quem prometia toda segunda para alguém ativo, confiante e conectado.</p>
+      </div>
+    </div>
+
+    <h3>Tiles de Modalidades (<code>&lt;ActivityTiles /&gt;</code>)</h3>
+    <div class="grid">
+      <div class="tile"><span>🏃</span>CORRIDA</div>
+      <div class="tile"><span>🚴</span>BIKE</div>
+      <div class="tile"><span>🥾</span>TRILHA</div>
+      <div class="tile"><span>⚡</span>FUNCIONAL</div>
+      <div class="tile"><span>🏋️</span>ACADEMIA</div>
+      <div class="tile"><span>🏐</span>VÔLEI</div>
+    </div>
+
+    <h3>Bloco 7 · Secondary CTA + Captura Backend JS (<code>&lt;SignupCapture /&gt;</code>)</h3>
+    <div class="optin">
+      <div class="avatars">
+        <div class="avatar-row">
+          <span class="avatar">CR</span>
+          <span class="avatar o">LM</span>
+          <span class="avatar">RT</span>
+          <span class="avatar o">JP</span>
+          <span class="avatar">AM</span>
+        </div>
+        <small><strong style="color:#fff">Junte-se à comunidade</strong> — cadastro gratuito conectado à API <code>POST /api/leads</code></small>
+      </div>
+      <form class="form-inline" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ CADASTRADO (DEMO)';">
+        <input class="input" type="text" placeholder="Seu primeiro nome" required>
+        <input class="input" type="email" placeholder="Seu melhor e-mail" required>
+        <button class="btn energy" type="submit">Sim, Quero Entrar Grátis</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 07 TOKENS COMPLETOS -->
+  <section id="s7">
+    <p class="eyebrow">07</p>
+    <h2>Tokens Completos</h2>
+    <p><small>Arquivo pronto em <code>design-system/tokens.css</code> e <code>design-system/tokens.js</code>.</small></p>
+    <div class="code">
+      <span class="code-label">CSS · design-system/tokens.css</span>
+      <button class="btn sm copy">COPIAR</button>
+      <pre>:root {
+  --gd-bg: #000000;
+  --gd-bg-alt: #040406;
+  --gd-surface: #101011;
+  --gd-surface-elevated: #141417;
+
+  --gd-violet-300: #B983F5;
+  --gd-violet-500: #A956F5;
+  --gd-violet-600: #6B2BC4;
+  --gd-violet-700: #551CA7;
+  --gd-violet-900: #3D0969;
+  --gd-violet-glow: #100518;
+
+  --gd-orange-400: #FFAA61;
+  --gd-orange-500: #FA923C;
+  --gd-orange-700: #BF775C;
+
+  --gd-success: #22C55E;
+  --gd-text: #FFFFFF;
+  --gd-text-soft: #A1A1AA;
+  --gd-text-muted: #666666;
+  --gd-border: #1F1F23;
+
+  --gd-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gd-radius-none: 0px;
+  --gd-radius-sm: 2px;
+  --gd-radius-full: 999px;
+
+  --gd-gradient-button: linear-gradient(180deg, #551CA7, #3D0969);
+  --gd-gradient-button-energy: linear-gradient(180deg, #FA923C, #D96B1F);
+  --gd-gradient-progress: linear-gradient(90deg, #A956F5, #FA923C);
+  --gd-shadow-glow-violet: 0 0 24px 6px rgba(169, 86, 245, 0.45);
+  --gd-shadow-glow-orange: 0 0 40px rgba(250, 146, 60, 0.28);
+}</pre>
+    </div>
+  </section>
+
+  <!-- 08 INÍCIO RÁPIDO REACT + JS -->
+  <section id="s8">
+    <p class="eyebrow">08</p>
+    <h2>Início Rápido · React + Backend JS</h2>
+    <p><small>Importe os tokens no entry point do React e conecte o formulário de conversão à API Express em JavaScript.</small></p>
+    <div class="code">
+      <span class="code-label">REACT · client/src/main.jsx</span>
+      <button class="btn sm copy">COPIAR</button>
+      <pre>import React from "react";
+import ReactDOM from "react-dom/client";
+import "../../design-system/tokens.css";
+import "../../design-system/base.css";
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;
+);</pre>
+    </div>
+    <div class="code">
+      <span class="code-label">BACKEND JS · server/routes/leads.js</span>
+      <button class="btn sm copy">COPIAR</button>
+      <pre>// POST /api/leads — captura da Hero / Secondary CTA -> ativa Bloco 2 (SUCCESS)
+export async function createLead(req, res) {
+  const { name, email, favoriteActivity } = req.body;
+  if (!name || !email) {
+    return res.status(400).json({ error: "Nome e e-mail são obrigatórios." });
+  }
+  return res.status(201).json({
+    ok: true,
+    lead: { name, email, favoriteActivity: favoriteActivity || "Corrida" },
+    unlocked: ["grupos-locais", "eventos-semana", "desafio-7-dias", "feed"],
+  });
+}</pre>
+    </div>
+  </section>
+
+  <script>
+    const tabData = {
+      corrida: [
+        ["ENCONTRO:", "Corrida Leve 3km + Café Pós-Treino"],
+        ["NÍVEL:", "Iniciante / Ritmo Conversa"],
+        ["CONFIRMADOS:", "24 pessoas (14 indo pela 1ª vez)"]
+      ],
+      bike: [
+        ["ENCONTRO:", "Pedal Noturno Urbano 15km"],
+        ["NÍVEL:", "Iniciante a Intermediário"],
+        ["CONFIRMADOS:", "18 ciclistas + carro de apoio comunitário"]
+      ],
+      trilha: [
+        ["ENCONTRO:", "Trilha do Mirante ao Nascer do Sol"],
+        ["NÍVEL:", "Leve · 4km ida e volta"],
+        ["CONFIRMADOS:", "31 pessoas confirmadas no evento"]
+      ],
+      funcional: [
+        ["ENCONTRO:", "Funcional no Parque + Alongamento em Grupo"],
+        ["NÍVEL:", "Todos os níveis · Sem equipamento"],
+        ["CONFIRMADOS:", "27 participantes no desafio de 7 dias"]
+      ]
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy, .sw");
+      if (btn) {
+        const text = btn.dataset.c || btn.parentElement.querySelector("pre").textContent;
+        const label = btn.matches(".copy") ? btn : btn.querySelector("b");
+        const orig = label.textContent;
+        const done = (msg) => {
+          label.textContent = msg;
+          setTimeout(() => { label.textContent = orig; }, 1200);
+        };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => done("COPIADO"), () => done("FALHOU"));
+        } else {
+          done("COPIADO");
+        }
+      }
+
+      const tab = e.target.closest("#demo-tabs button");
+      if (tab) {
+        tab.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("sel", b === tab));
+        const rows = tabData[tab.dataset.tab] || [];
+        document.getElementById("demo-dl").innerHTML = rows
+          .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+          .join("");
+      }
+    });
+  </script>
+</body>
+</html>

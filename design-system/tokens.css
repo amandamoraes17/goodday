@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Gooday Design System — Design Tokens
+   Visual Reference: design-system.html (Dark hairline grid, luminous violet,
+   energetic orange highlights)
+   Stack: React (Frontend) + JavaScript / Node.js (Backend)
+   ========================================================================== */
+
+:root {
+  /* 1. SUPERFÍCIES E FUNDO */
+  --gd-bg: #000000;
+  --gd-bg-alt: #040406;
+  --gd-surface: #101011;
+  --gd-surface-elevated: #141417;
+  --gd-surface-hover: #18181c;
+
+  /* 2. ROXO — MARCA & COMUNIDADE */
+  --gd-violet-100: #ebd9ff;
+  --gd-violet-300: #b983f5;
+  --gd-violet-500: #a956f5;
+  --gd-violet-600: #6b2bc4;
+  --gd-violet-700: #551ca7;
+  --gd-violet-900: #3d0969;
+  --gd-violet-glow: #100518;
+
+  /* 3. LARANJA — ENERGIA, MOVIMENTO & CONVERSÃO */
+  --gd-orange-400: #ffaa61;
+  --gd-orange-500: #fa923c;
+  --gd-orange-700: #bf775c;
+
+  /* 4. SEMÂNTICAS (STATUS & FEEDBACK) */
+  --gd-success: #22c55e;
+  --gd-success-bg: rgba(34, 197, 94, 0.1);
+  --gd-success-border: rgba(34, 197, 94, 0.35);
+  --gd-danger: #ef4444;
+  --gd-danger-bg: rgba(239, 68, 68, 0.08);
+  --gd-info: #b983f5;
+
+  /* 5. TEXTO E LINHAS (HAIRLINE GRID) */
+  --gd-text: #ffffff;
+  --gd-text-soft: #a1a1aa;
+  --gd-text-muted: #666666;
+  --gd-text-ghost: rgba(255, 255, 255, 0.4);
+  --gd-border: #1f1f23;
+  --gd-border-strong: #2e2e36;
+
+  /* 6. TIPOGRAFIA */
+  --gd-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --gd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --gd-text-display: clamp(40px, 7.5vw, 84px);
+  --gd-text-h2: clamp(28px, 4.5vw, 48px);
+  --gd-text-h3: clamp(22px, 3vw, 30px);
+  --gd-text-lead: clamp(17px, 2vw, 20px);
+  --gd-text-body: 16px;
+  --gd-text-sm: 14px;
+  --gd-text-xs: 12px;
+  --gd-text-micro: 11px;
+
+  --gd-tracking-display: -0.03em;
+  --gd-tracking-heading: -0.025em;
+  --gd-tracking-card: -0.02em;
+  --gd-tracking-eyebrow: 0.18em;
+
+  /* 7. ESPAÇAMENTO (BASE 4PX) */
+  --gd-space-1: 4px;
+  --gd-space-2: 8px;
+  --gd-space-3: 16px;
+  --gd-space-4: 24px;
+  --gd-space-5: 32px;
+  --gd-space-6: 48px;
+  --gd-space-7: 64px;
+  --gd-space-8: 96px;
+
+  /* 8. LAYOUT & CONTAINER */
+  --gd-container: 1100px;
+  --gd-section-y: clamp(56px, 8vw, 96px);
+  --gd-gutter: 24px;
+
+  /* 9. RAIOS DE BORDA */
+  --gd-radius-none: 0px;
+  --gd-radius-sm: 2px;
+  --gd-radius-full: 999px;
+
+  /* 10. GRADIENTES, LUZES E EFEITOS */
+  --gd-gradient-hero:
+    radial-gradient(circle at 75% 55%, rgba(85, 28, 167, 0.55), transparent 55%),
+    radial-gradient(circle at 20% 20%, rgba(250, 146, 60, 0.12), transparent 45%),
+    linear-gradient(120deg, #1b1235 0%, #040406 65%, #000000 100%);
+  --gd-gradient-card: linear-gradient(150deg, #141417 0%, #000000 72%);
+  --gd-gradient-button: linear-gradient(180deg, #551ca7 0%, #3d0969 100%);
+  --gd-gradient-button-energy: linear-gradient(180deg, #fa923c 0%, #d96b1f 100%);
+  --gd-gradient-progress: linear-gradient(90deg, #a956f5 0%, #fa923c 100%);
+  --gd-gradient-mark: linear-gradient(180deg, #ebd9ff 0%, #a956f5 100%);
+  --gd-gradient-beam: linear-gradient(
+    90deg,
+    transparent 30%,
+    rgba(169, 86, 245, 0.4) 47%,
+    #f0c8ff 50%,
+    rgba(250, 146, 60, 0.45) 53%,
+    transparent 70%
+  );
+  --gd-pattern-hatch: repeating-linear-gradient(45deg, #000000 0 7px, #1f1f23 7px 8px);
+
+  --gd-shadow-glow-violet: 0 0 24px 6px rgba(169, 86, 245, 0.45);
+  --gd-shadow-glow-orange: 0 0 40px rgba(250, 146, 60, 0.28);
+  --gd-shadow-ring-play: 0 0 0 24px #0c0c0e, 0 0 0 25px #3a1c52;
+
+  /* 11. TRANSIÇÕES & Z-INDEX */
+  --gd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gd-duration-fast: 150ms;
+  --gd-duration-base: 240ms;
+  --gd-z-nav: 50;
+  --gd-z-modal: 100;
+}

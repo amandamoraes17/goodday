@@ -1,0 +1,180 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextGen Design System</title><style>:root{
+  /* FUNDO */
+  --color-bg: #000000;
+  --color-bg-alt: #040406;
+  --color-surface: #101011;
+  /* ROXO (MARCA) */
+  --color-violet-300: #B983F5;
+  --color-violet-500: #A956F5;
+  --color-violet-700: #551CA7;
+  --color-violet-900: #3D0969;
+  --color-violet-glow: #100518;
+  /* LARANJA (DESTAQUE) */
+  --color-orange-500: #FA923C;
+  --color-orange-700: #BF775C;
+  /* TEXTO E LINHAS */
+  --color-text: #FFFFFF;
+  --color-text-soft: #A1A1AA;
+  --color-text-muted: #666666;
+  --color-border: #1F1F23;
+  /* TIPOGRAFIA */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Inter, sans-serif;
+  /* ESPAÇAMENTO (base 4px) */
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:32px; --space-6:48px; --space-7:64px; --space-8:96px;
+  /* RAIOS */
+  --radius-none:0; --radius-sm:2px; --radius-full:999px;
+  /* EFEITOS */
+  --gradient-button: linear-gradient(180deg,#551CA7,#3D0969);
+  --gradient-progress: linear-gradient(90deg,#A956F5,#FA923C);
+  --gradient-mark: linear-gradient(180deg,#EBD9FF,#A956F5);
+  --shadow-glow: 0 0 24px 6px rgba(169,86,245,.55);
+  --shadow-glow-orange: 0 0 40px rgba(250,146,60,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);line-height:1.5}
+nav{position:sticky;top:0;z-index:9;background:#000;border-bottom:1px solid var(--color-border);padding:16px 24px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav a{color:var(--color-text-muted);text-decoration:none;font-size:13px;font-weight:600;margin-right:20px;display:inline-block}nav a:hover{color:#fff}
+header,section{max-width:1100px;margin:auto;padding:80px 24px;border-bottom:1px solid var(--color-border)}
+header{min-height:440px;background:radial-gradient(circle at 75% 60%,#361A6E,transparent 55%),linear-gradient(120deg,#261D46,#040406)}
+h1{font-size:clamp(48px,9vw,96px);line-height:1;letter-spacing:-.03em;margin:16px 0}h1 span{display:block;color:#ffffff66}
+h2{font-size:clamp(32px,5vw,48px);letter-spacing:-.025em;line-height:1.1;margin:8px 0 32px}h3{margin:32px 0 12px}
+.eyebrow{color:var(--color-violet-300);font-size:12px;font-weight:700;letter-spacing:.18em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.sw{text-align:left;border:1px solid var(--color-border);padding:8px}.sw i{display:block;height:72px;border:1px solid #ffffff14}.sw b,.sw span{display:block;font-size:12px}.sw span,small{color:var(--color-text-soft)}
+.row{padding:16px 0;border-bottom:1px solid var(--color-border);overflow-wrap:anywhere}
+.box{height:120px;border:1px solid var(--color-border);display:grid;place-items:center;font-size:13px}
+.beam{background:linear-gradient(90deg,transparent 35%,#a956f566 48%,#f0c8ff 50%,#a956f566 52%,transparent 65%)}
+.code{position:relative;margin-top:32px;background:var(--color-surface);border:1px solid var(--color-border)}pre{padding:56px 16px 16px;overflow:auto;max-height:340px;font-size:12px;color:var(--color-text-soft)}.copy{position:absolute;right:8px;top:8px}
+.btn{background:var(--gradient-button);border:1px solid #6b2bc4;border-radius:var(--radius-sm);padding:8px 16px;font-size:11px;font-weight:700}.btn:hover{filter:brightness(1.25)}
+.menu{border:1px solid var(--color-border);width:32px;height:32px}
+.head{text-align:center}.kicker{color:var(--color-orange-500);font-size:12px;font-weight:700;letter-spacing:.18em}.kicker:before,.kicker:after{content:"";display:inline-block;width:48px;height:1px;background:currentColor;opacity:.4;vertical-align:middle;margin:0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.card{min-height:320px;border:1px solid var(--color-border);padding:32px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(150deg,#141417,#000 70%)}.card small{position:absolute;top:16px;left:16px}.card em{position:absolute;top:12px;right:16px;font:600 30px var(--font-sans);color:#ffffff40}.card h4{font-size:30px;line-height:1.2;font-weight:600}.card p{font-size:14px;color:var(--color-text-soft);margin-top:16px}.card.on:hover,.card.on:focus{border-color:var(--color-orange-500)}.card.on:hover h4,.card.on:focus h4{color:var(--color-orange-500)}
+.tabs{border-bottom:1px solid var(--color-border);display:flex;gap:32px;flex-wrap:wrap}.tabs button,dt{font-size:13px;font-weight:700;color:var(--color-text-muted)}.tabs button{padding:0 0 16px;border-bottom:2px solid transparent}.tabs .sel{color:#fff;border-color:#fff}
+dl div{display:grid;grid-template-columns:1fr 1fr;padding:16px 0;border-bottom:1px solid var(--color-border)}dd{font-size:13px}
+.stats{display:flex;gap:64px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--color-text-muted)}.stats b{display:block;font-size:64px;font-weight:600;letter-spacing:-.04em}.stats i{font-style:normal;font-size:32px}.stats .sel{color:var(--color-orange-500);text-shadow:var(--shadow-glow-orange)}
+.bar{height:2px;margin-top:48px;background:var(--gradient-progress) left/66% 100% no-repeat,var(--color-border)}
+.play{width:160px;height:160px;border-radius:50%;background:#000;border:1px solid #24406a;box-shadow:0 0 0 24px #0c0c0e,0 0 0 25px #3a1c52;font-size:40px;margin:32px}
+.tile{aspect-ratio:1;border:1px solid var(--color-border);display:grid;place-content:center;text-align:center;font-size:12px;font-weight:700;color:var(--color-text-muted)}.tile span{font-size:36px}.tile:hover{color:#fff;border-color:var(--color-violet-500)}</style></head><body><nav><strong>◇ NextGen DS</strong><div><a href="#s1">CORES</a><a href="#s2">TIPO</a><a href="#s3">ESPAÇO</a><a href="#s4">BORDAS</a><a href="#s5">EFEITOS</a><a href="#s6">COMPONENTES</a><a href="#s7">TOKENS</a><a href="#s8">INÍCIO</a></div></nav><header><p class="eyebrow">REFERÊNCIA VISUAL · ESTIMADA A PARTIR DE PRINTS</p><h1>NextGen<span>Design System</span></h1><p>Tema escuro, roxo luminoso, destaque laranja e grade de linhas finas.<br><small>Fonte: nextgen.aura.build</small></p></header><section id="s1"><p class="eyebrow">01</p><h2>Cores</h2><p><small>Clique numa cor para copiar o hex.</small></p><h3>Fundo</h3><div class="grid"><button class="sw" data-c="#000000"><i style="background:#000000"></i><b>bg</b><span>#000000<br>Base das seções</span></button><button class="sw" data-c="#040406"><i style="background:#040406"></i><b>bg-alt</b><span>#040406<br>Laterais</span></button><button class="sw" data-c="#101011"><i style="background:#101011"></i><b>surface</b><span>#101011<br>Cards</span></button></div><h3>Roxo (marca)</h3><div class="grid"><button class="sw" data-c="#B983F5"><i style="background:#B983F5"></i><b>violet-300</b><span>#B983F5<br>Rótulos</span></button><button class="sw" data-c="#A956F5"><i style="background:#A956F5"></i><b>violet-500</b><span>#A956F5<br>Brilho, gradientes</span></button><button class="sw" data-c="#551CA7"><i style="background:#551CA7"></i><b>violet-700</b><span>#551CA7<br>Botão: topo</span></button><button class="sw" data-c="#3D0969"><i style="background:#3D0969"></i><b>violet-900</b><span>#3D0969<br>Botão: base</span></button><button class="sw" data-c="#100518"><i style="background:#100518"></i><b>violet-glow</b><span>#100518<br>Halo de fundo</span></button></div><h3>Laranja (destaque)</h3><div class="grid"><button class="sw" data-c="#FA923C"><i style="background:#FA923C"></i><b>orange-500</b><span>#FA923C<br>Métrica ativa, hover</span></button><button class="sw" data-c="#BF775C"><i style="background:#BF775C"></i><b>orange-700</b><span>#BF775C<br>Texto de apoio ativo</span></button></div><h3>Texto e linhas</h3><div class="grid"><button class="sw" data-c="#FFFFFF"><i style="background:#FFFFFF"></i><b>text</b><span>#FFFFFF<br>Títulos</span></button><button class="sw" data-c="#A1A1AA"><i style="background:#A1A1AA"></i><b>text-soft</b><span>#A1A1AA<br>Parágrafos</span></button><button class="sw" data-c="#666666"><i style="background:#666666"></i><b>text-muted</b><span>#666666<br>Inativo</span></button><button class="sw" data-c="#1F1F23"><i style="background:#1F1F23"></i><b>border</b><span>#1F1F23<br>Divisores</span></button></div><div class="code"><button class="btn copy">COPIAR</button><pre>--color-bg: #000000;
+--color-bg-alt: #040406;
+--color-surface: #101011;
+--color-violet-300: #B983F5;
+--color-violet-500: #A956F5;
+--color-violet-700: #551CA7;
+--color-violet-900: #3D0969;
+--color-violet-glow: #100518;
+--color-orange-500: #FA923C;
+--color-orange-700: #BF775C;
+--color-text: #FFFFFF;
+--color-text-soft: #A1A1AA;
+--color-text-muted: #666666;
+--color-border: #1F1F23;</pre></div></section><section id="s2"><p class="eyebrow">02</p><h2>Tipografia</h2><div class="row"><small>Display · clamp(48px,9vw,96px) · 700</small><div style="font-size:clamp(48px,9vw,96px);font-weight:700;letter-spacing:-.03em;line-height:1">NextGen</div></div><div class="row"><small>H2 · 48px · 600</small><div style="font-size:48px;font-weight:600;letter-spacing:-.025em;line-height:1.05">Immersive Experiences</div></div><div class="row"><small>H3 / Card · 30px · 600</small><div style="font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Spatial Computing</div></div><div class="row"><small>Corpo · 18px · 400</small><div style="font-size:18px;font-weight:400;letter-spacing:0;line-height:1.55">We craft narratives that drive measurable impact.</div></div><div class="row"><small>Rótulo · 12px · 700</small><div style="font-size:12px;font-weight:700;letter-spacing:.18em;line-height:1.4">NEXTGEN TECHNOLOGIES</div></div><div class="code"><button class="btn copy">COPIAR</button><pre>/* Display */ font: 700 clamp(48px,9vw,96px)/1 var(--font-sans); letter-spacing: -.03em;
+/* H2 */ font: 600 48px/1.05 var(--font-sans); letter-spacing: -.025em;
+/* H3 / Card */ font: 600 30px/1.2 var(--font-sans); letter-spacing: -.02em;
+/* Corpo */ font: 400 18px/1.55 var(--font-sans); letter-spacing: 0;
+/* Rótulo */ font: 700 12px/1.4 var(--font-sans); letter-spacing: .18em;</pre></div></section><section id="s3"><p class="eyebrow">03</p><h2>Espaçamento</h2><div class="row"><small>4px</small><div style="width:4px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>8px</small><div style="width:8px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>16px</small><div style="width:16px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>24px</small><div style="width:24px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>32px</small><div style="width:32px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>48px</small><div style="width:48px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>64px</small><div style="width:64px;height:12px;background:var(--color-violet-500)"></div></div><div class="row"><small>96px</small><div style="width:96px;height:12px;background:var(--color-violet-500)"></div></div><div class="code"><button class="btn copy">COPIAR</button><pre>base: 4px
+4 · 8 · 16 · 24 · 32 · 48 · 64 · 96</pre></div></section><section id="s4"><p class="eyebrow">04</p><h2>Bordas e raios</h2><div class="grid"><div class="box" style="border-radius:0">0 · cards</div><div class="box" style="border-radius:2px">2px · botão</div><div class="box" style="border-radius:999px">full · play</div></div><div class="code"><button class="btn copy">COPIAR</button><pre>border: 1px solid var(--color-border);
+border-radius: 0; /* botão: 2px */</pre></div></section><section id="s5"><p class="eyebrow">05</p><h2>Efeitos</h2><div class="grid"><div class="box" style="background:var(--gradient-button)">Botão</div><div class="box" style="background:var(--gradient-progress);color:#000">Progresso</div><div class="box" style="box-shadow:var(--shadow-glow)">Glow roxo</div><div class="box" style="box-shadow:var(--shadow-glow-orange)">Glow laranja</div><div class="box" style="background:repeating-linear-gradient(45deg,#000 0 7px,#1f1f23 7px 8px)">Linhas diagonais</div><div class="box beam"></div></div><div class="code"><button class="btn copy">COPIAR</button><pre>--gradient-button: linear-gradient(180deg,#551CA7,#3D0969);
+--gradient-progress: linear-gradient(90deg,#A956F5,#FA923C);
+--gradient-mark: linear-gradient(180deg,#EBD9FF,#A956F5);
+--shadow-glow: 0 0 24px 6px rgba(169,86,245,.55);
+--shadow-glow-orange: 0 0 40px rgba(250,146,60,.25);</pre></div></section><section id="s6"><p class="eyebrow">06</p><h2>Componentes</h2><h3>Botão e menu</h3><button class="btn">ACCESS</button> <button class="menu" aria-label="Menu">☰</button><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;button class="btn">ACCESS&lt;/button> &lt;button class="menu" aria-label="Menu">☰&lt;/button>
+
+.btn{background:var(--gradient-button);border:1px solid #6b2bc4;border-radius:var(--radius-sm);padding:8px 16px;font-size:11px;font-weight:700}
+.btn:hover{filter:brightness(1.25)}
+.menu{border:1px solid var(--color-border);width:32px;height:32px}</pre></div><h3>Cabeçalho de seção</h3><div class="head"><div class="kicker">IMPACT &amp; CASE STUDIES</div><h2>NextGen Work</h2></div><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;div class="head">&lt;div class="kicker">IMPACT &amp;amp; CASE STUDIES&lt;/div>&lt;h2>NextGen Work&lt;/h2>&lt;/div>
+
+.head{text-align:center}
+.kicker{color:var(--color-orange-500);font-size:12px;font-weight:700;letter-spacing:.18em}
+.kicker:before,.kicker:after{content:"";display:inline-block;width:48px;height:1px;background:currentColor;opacity:.4;vertical-align:middle;margin:0 12px}</pre></div><h3>Cards de serviço (passe o mouse)</h3><div class="cards"><article class="card"><small>05 —</small><em>65</em><h4>Live Action<br>Integration</h4></article><article class="card on" tabindex="0"><small>06 —</small><em>42</em><h4>Game<br>Dev</h4><p>Engineered custom multiplayer netcode with sub-20ms latency.</p></article></div><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;div class="cards">&lt;article class="card">&lt;small>05 —&lt;/small>&lt;em>65&lt;/em>&lt;h4>Live Action&lt;br>Integration&lt;/h4>&lt;/article>&lt;article class="card on" tabindex="0">&lt;small>06 —&lt;/small>&lt;em>42&lt;/em>&lt;h4>Game&lt;br>Dev&lt;/h4>&lt;p>Engineered custom multiplayer netcode with sub-20ms latency.&lt;/p>&lt;/article>&lt;/div>
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{min-height:320px;border:1px solid var(--color-border);padding:32px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(150deg,#141417,#000 70%)}
+.card small{position:absolute;top:16px;left:16px}
+.card em{position:absolute;top:12px;right:16px;font:600 30px var(--font-sans);color:#ffffff40}
+.card h4{font-size:30px;line-height:1.2;font-weight:600}
+.card p{font-size:14px;color:var(--color-text-soft);margin-top:16px}
+.card.on:hover,.card.on:focus{border-color:var(--color-orange-500)}
+.card.on:hover h4,.card.on:focus h4{color:var(--color-orange-500)}</pre></div><h3>Abas</h3><div class="tabs"><button class="sel">STRATEGY</button><button>DESIGN</button><button>DEVELOPMENT</button></div><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;div class="tabs">&lt;button class="sel">STRATEGY&lt;/button>&lt;button>DESIGN&lt;/button>&lt;button>DEVELOPMENT&lt;/button>&lt;/div>
+
+.tabs{border-bottom:1px solid var(--color-border);display:flex;gap:32px;flex-wrap:wrap}
+.tabs button,dt{font-size:13px;font-weight:700;color:var(--color-text-muted)}
+.tabs button{padding:0 0 16px;border-bottom:2px solid transparent}
+.tabs .sel{color:#fff;border-color:#fff}</pre></div><h3>Ficha técnica</h3><dl><div><dt>CLIENT:</dt><dd>Global Tech Inc.</dd></div><div><dt>RELEASE:</dt><dd>October, 2024</dd></div></dl><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;dl>&lt;div>&lt;dt>CLIENT:&lt;/dt>&lt;dd>Global Tech Inc.&lt;/dd>&lt;/div>&lt;div>&lt;dt>RELEASE:&lt;/dt>&lt;dd>October, 2024&lt;/dd>&lt;/div>&lt;/dl>
+
+dl div{display:grid;grid-template-columns:1fr 1fr;padding:16px 0;border-bottom:1px solid var(--color-border)}</pre></div><h3>Métricas</h3><div class="stats"><div><b>520<i>%</i></b>INTERACTION<br>RATE</div><div class="sel"><b>412<i>%</i></b>CONVERSION<br>LIFT</div><div><b>350<i>%</i></b>RETENTION<br>GROWTH</div></div><div class="bar"></div><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;div class="stats">&lt;div>&lt;b>520&lt;i>%&lt;/i>&lt;/b>INTERACTION&lt;br>RATE&lt;/div>&lt;div class="sel">&lt;b>412&lt;i>%&lt;/i>&lt;/b>CONVERSION&lt;br>LIFT&lt;/div>&lt;div>&lt;b>350&lt;i>%&lt;/i>&lt;/b>RETENTION&lt;br>GROWTH&lt;/div>&lt;/div>&lt;div class="bar">&lt;/div>
+
+.stats{display:flex;gap:64px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--color-text-muted)}
+.stats b{display:block;font-size:64px;font-weight:600;letter-spacing:-.04em}
+.stats i{font-style:normal;font-size:32px}
+.stats .sel{color:var(--color-orange-500);text-shadow:var(--shadow-glow-orange)}
+.bar{height:2px;margin-top:48px;background:var(--gradient-progress) left/66% 100% no-repeat,var(--color-border)}</pre></div><h3>Play</h3><button class="play" aria-label="Reproduzir">▶</button><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;button class="play" aria-label="Reproduzir">▶&lt;/button>
+
+.play{width:160px;height:160px;border-radius:50%;background:#000;border:1px solid #24406a;box-shadow:0 0 0 24px #0c0c0e,0 0 0 25px #3a1c52;font-size:40px;margin:32px}</pre></div><h3>Tiles de ecossistema</h3><div class="grid"><div class="tile"><span>◇</span>UNITY</div><div class="tile"><span>◇</span>UNREAL</div><div class="tile"><span>◇</span>META QUEST</div><div class="tile"><span>◇</span>VISIONOS</div><div class="tile"><span>◇</span>WEBXR</div><div class="tile"><span>◇</span>REACT</div></div><div class="code"><button class="btn copy">COPIAR</button><pre>&lt;div class="grid">&lt;div class="tile">&lt;span>◇&lt;/span>UNITY&lt;/div>&lt;div class="tile">&lt;span>◇&lt;/span>UNREAL&lt;/div>&lt;div class="tile">&lt;span>◇&lt;/span>META QUEST&lt;/div>&lt;div class="tile">&lt;span>◇&lt;/span>VISIONOS&lt;/div>&lt;div class="tile">&lt;span>◇&lt;/span>WEBXR&lt;/div>&lt;div class="tile">&lt;span>◇&lt;/span>REACT&lt;/div>&lt;/div>
+
+.tile{aspect-ratio:1;border:1px solid var(--color-border);display:grid;place-content:center;text-align:center;font-size:12px;font-weight:700;color:var(--color-text-muted)}
+.tile span{font-size:36px}
+.tile:hover{color:#fff;border-color:var(--color-violet-500)}</pre></div></section><section id="s7"><p class="eyebrow">07</p><h2>Tokens completos</h2><div class="code"><button class="btn copy">COPIAR</button><pre>:root{
+  /* FUNDO */
+  --color-bg: #000000;
+  --color-bg-alt: #040406;
+  --color-surface: #101011;
+  /* ROXO (MARCA) */
+  --color-violet-300: #B983F5;
+  --color-violet-500: #A956F5;
+  --color-violet-700: #551CA7;
+  --color-violet-900: #3D0969;
+  --color-violet-glow: #100518;
+  /* LARANJA (DESTAQUE) */
+  --color-orange-500: #FA923C;
+  --color-orange-700: #BF775C;
+  /* TEXTO E LINHAS */
+  --color-text: #FFFFFF;
+  --color-text-soft: #A1A1AA;
+  --color-text-muted: #666666;
+  --color-border: #1F1F23;
+  /* TIPOGRAFIA */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Inter, sans-serif;
+  /* ESPAÇAMENTO (base 4px) */
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:32px; --space-6:48px; --space-7:64px; --space-8:96px;
+  /* RAIOS */
+  --radius-none:0; --radius-sm:2px; --radius-full:999px;
+  /* EFEITOS */
+  --gradient-button: linear-gradient(180deg,#551CA7,#3D0969);
+  --gradient-progress: linear-gradient(90deg,#A956F5,#FA923C);
+  --gradient-mark: linear-gradient(180deg,#EBD9FF,#A956F5);
+  --shadow-glow: 0 0 24px 6px rgba(169,86,245,.55);
+  --shadow-glow-orange: 0 0 40px rgba(250,146,60,.25);
+}</pre></div></section><section id="s8"><p class="eyebrow">08</p><h2>Início rápido</h2><p>Cole os tokens e o CSS base no seu projeto.</p><div class="code"><button class="btn copy">COPIAR</button><pre>:root{
+  /* FUNDO */
+  --color-bg: #000000;
+  --color-bg-alt: #040406;
+  --color-surface: #101011;
+  /* ROXO (MARCA) */
+  --color-violet-300: #B983F5;
+  --color-violet-500: #A956F5;
+  --color-violet-700: #551CA7;
+  --color-violet-900: #3D0969;
+  --color-violet-glow: #100518;
+  /* LARANJA (DESTAQUE) */
+  --color-orange-500: #FA923C;
+  --color-orange-700: #BF775C;
+  /* TEXTO E LINHAS */
+  --color-text: #FFFFFF;
+  --color-text-soft: #A1A1AA;
+  --color-text-muted: #666666;
+  --color-border: #1F1F23;
+  /* TIPOGRAFIA */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Inter, sans-serif;
+  /* ESPAÇAMENTO (base 4px) */
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:32px; --space-6:48px; --space-7:64px; --space-8:96px;
+  /* RAIOS */
+  --radius-none:0; --radius-sm:2px; --radius-full:999px;
+  /* EFEITOS */
+  --gradient-button: linear-gradient(180deg,#551CA7,#3D0969);
+  --gradient-progress: linear-gradient(90deg,#A956F5,#FA923C);
+  --gradient-mark: linear-gradient(180deg,#EBD9FF,#A956F5);
+  --shadow-glow: 0 0 24px 6px rgba(169,86,245,.55);
+  --shadow-glow-orange: 0 0 40px rgba(250,146,60,.25);
+}
+body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans)}</pre></div></section><script>document.addEventListener('click',e=>{const b=e.target.closest('.copy,.sw');if(b){const t=b.dataset.c||b.nextElementSibling.textContent,l=b.matches('.copy')?b:b.querySelector('b'),o=l.textContent,done=m=>{l.textContent=m;setTimeout(()=>l.textContent=o,1200)};const old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const k=document.execCommand('copy');a.remove();done(k?'COPIADO':'FALHOU')};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>done('COPIADO'),old):old()}const s=e.target.closest('.tabs button');if(s){s.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===s))}})</script></body></html>
